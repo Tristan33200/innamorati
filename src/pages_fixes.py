@@ -226,7 +226,7 @@ corps = T(f"""<section><div class="wrap">
 {tete("Adopter un chaton", "Ce que vous adoptez vraiment", "Nos chatons partent entre 15 semaines et 4 mois et demi, stérilisés, après des mois de soins, de socialisation et de suivi vétérinaire.")}
 <div class="adopt"><div>
 <p class="price">1 800 €</p><p class="price-note">Chaton de compagnie, tout compris</p>
-<ul class="incl"><li>Pedigree LOOF</li><li>Stérilisation déjà faite</li><li>Identification par puce électronique</li><li>Vaccins, vermifuges et certificat vétérinaire</li><li>Parents testés et suivis</li><li>Contrat de cession et document d'information</li><li>Album photo et suivi pour toute sa vie</li></ul>
+<ul class="incl"><li>Pedigree LOOF</li><li>Stérilisation déjà faite</li><li>Identification par puce électronique</li><li>Vaccins, vermifuges et certificat vétérinaire</li><li>Parents testés et suivis</li><li>Contrat de cession et document d'information</li><li>Guide du nouveau propriétaire, remis au rendez-vous de réservation</li><li>Album photo et suivi pour toute sa vie</li></ul>
 </div>
 <ol class="steps">
 <li><span class="n">i.</span><div><b>Nous faire connaissance</b><p>Vous nous écrivez. Nous parlons de votre foyer, de votre rythme et du chaton qui vous ressemble.</p></div></li>
@@ -246,7 +246,7 @@ corps = T(f"""<section><div class="wrap">
 {tete("Adopt a kitten", "What you are really adopting", "Our kittens leave between 15 weeks and 4½ months of age, already spayed or neutered, after months of care, socialization and veterinary follow-up.")}
 <div class="adopt"><div>
 <p class="price">€1,800</p><p class="price-note">Pet kitten, everything included</p>
-<ul class="incl"><li>LOOF pedigree</li><li>Already spayed or neutered</li><li>Microchip identification</li><li>Vaccinations, deworming and veterinary certificate</li><li>Tested, closely followed parents</li><li>Sales contract and information document</li><li>Photo album and lifelong support</li></ul>
+<ul class="incl"><li>LOOF pedigree</li><li>Already spayed or neutered</li><li>Microchip identification</li><li>Vaccinations, deworming and veterinary certificate</li><li>Tested, closely followed parents</li><li>Sales contract and information document</li><li>New owner’s guide, handed over at the reservation meeting</li><li>Photo album and lifelong support</li></ul>
 </div>
 <ol class="steps">
 <li><span class="n">i.</span><div><b>Getting to know each other</b><p>You write to us. We talk about your home, your lifestyle and the kitten that suits you.</p></div></li>
