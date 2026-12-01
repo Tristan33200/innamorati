@@ -177,10 +177,10 @@
     f.addEventListener("input", function (e) { if (e.target.checkValidity && e.target.checkValidity()) e.target.classList.remove("manque"); });
     f.addEventListener("submit", function () {
       var b = f.querySelector("button[type=submit]");
-      if (b) { b.disabled = true; b.textContent = document.documentElement.lang === "en" ? "Sending…" : "Envoi en cours…"; }
+      if (b) { b.disabled = true; b.textContent = ({ en: "Sending…", it: "Invio in corso…" })[document.documentElement.lang] || "Envoi en cours…"; }
     });
   });
   window.addEventListener("pageshow", function () {  // retour arrière : bouton réactivé
-    Array.prototype.forEach.call(document.querySelectorAll("form.form button[disabled]"), function (b) { b.disabled = false; b.textContent = document.documentElement.lang === "en" ? "Send" : "Envoyer"; });
+    Array.prototype.forEach.call(document.querySelectorAll("form.form button[disabled]"), function (b) { b.disabled = false; b.textContent = ({ en: "Send", it: "Invia" })[document.documentElement.lang] || "Envoyer"; });
   });
 })();

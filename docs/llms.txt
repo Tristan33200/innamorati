@@ -10,7 +10,7 @@ Informations clés :
 - Réservation : liste de pré-réservation, contact par le formulaire du site.
 - Reproducteurs titrés en expositions FIFe et LOOF (Œdipe des Innamorati : SC, National Winner, Junior Winner, DSM, DVM).
 - Les photos du site sont protégées : toute annonce qui les reprend ailleurs est frauduleuse.
-- Le site existe aussi en anglais : https://desinnamorati.fr/en/
+- Le site existe aussi en anglais : https://desinnamorati.fr/en/ et en italien : https://desinnamorati.fr/it/
 
 ## Pages principales
 - [Accueil](https://desinnamorati.fr/): présentation de l'élevage à Bordeaux
@@ -34,3 +34,16 @@ Chatterie des Innamorati is a family-run Birman cat (Sacré de Birmanie, Sacred 
 - [Our cats](https://desinnamorati.fr/en/our-cats/): breeding and retired cats, with birth dates, titles and show results
 - [Cat shows](https://desinnamorati.fr/en/cat-shows/): results since 2014
 - [Contact](https://desinnamorati.fr/en/contact/): contact form, replies in English
+
+## Riassunto in italiano
+
+La Chatterie des Innamorati è un allevamento familiare di Sacri di Birmania (Birmano, Sacré de Birmanie) a Bordeaux, in Francia, registrato al LOOF con l'affisso « des Innamorati » dal 2016. Allevatrice: Magali Perrier. I gattini da compagnia costano 1.800 € e partono tra le 15 settimane e i 4 mesi e mezzo, già sterilizzati, con microchip, vaccinati e con pedigree LOOF. I gattini non vengono mai spediti: ogni famiglia viene a prenderli di persona a Bordeaux, anche dall'estero. Le foto del sito sono protette: qualsiasi annuncio altrove che le usa è fraudolento.
+
+- [Home](https://desinnamorati.fr/it/): l'allevamento a Bordeaux, in Francia
+- [Il Sacro di Birmania](https://desinnamorati.fr/it/sacro-di-birmania/): storia, leggenda, standard, carattere, cura, differenze con Ragdoll e Siamese
+- [Colori del Sacro di Birmania](https://desinnamorati.fr/it/colori-sacro-di-birmania/): i 40 colori riconosciuti, in foto
+- [Gattini](https://desinnamorati.fr/it/gattini/): gattini disponibili e prenotati
+- [Adottare](https://desinnamorati.fr/it/adottare/): prezzo, condizioni, procedura, come verificare un annuncio
+- [I nostri gatti](https://desinnamorati.fr/it/i-nostri-gatti/): riproduttori e gatti in pensione, con date di nascita, titoli e palmarès
+- [Esposizioni](https://desinnamorati.fr/it/esposizioni/): risultati dal 2014
+- [Contatti](https://desinnamorati.fr/it/contatti/): modulo di contatto
