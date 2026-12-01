@@ -305,10 +305,16 @@ footer .fine a { color: #d8d2c7 }
 
 /* Sélecteur de langue */
 header .wrap { position: relative }
-header .lang { position: absolute; top: 6px; right: 0; font-size: .6rem; letter-spacing: .24em; text-decoration: none; opacity: .75 }
-header .lang:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px }
+header .lang { position: absolute; top: 6px; right: max(20px, env(safe-area-inset-right, 0px)); font-size: .6rem; letter-spacing: .24em; display: flex; gap: 10px }
+header .lang a, header .lang b { color: inherit; text-decoration: none; opacity: .6; font-weight: inherit }
+header .lang b { opacity: 1; border-bottom: 1px solid currentColor; padding-bottom: 1px }
+header .lang a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px }
 .menu .lang-m { opacity: .7 }
 @media (max-width: 1080px) { header .lang { display: none } }
+/* Rubriques toujours sur une ligne : sur les écrans moyens, espacement réduit jusqu'au menu mobile */
+header nav a { white-space: nowrap }
+.logo small { white-space: nowrap }
+@media (max-width: 1320px) { header nav.g, header nav.d { gap: 16px; letter-spacing: .14em; font-size: .66rem } }
 
 /* Galerie d'album : rangées justifiées dans l'ordre chronologique (lecture ligne par ligne), photos entières */
 .gallery { display: flex; flex-wrap: wrap; gap: 18px }

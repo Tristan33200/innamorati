@@ -23,6 +23,7 @@ for _a in CAT:
     if _a["cover"] in _RETIREES and _a["photos"]: _a["cover"] = _a["photos"][0]["id"]
 COULEURS_FR = COULEURS = json.load(open(os.path.join(ROOT, "data/couleurs.json"), encoding="utf-8"))
 COULEURS_EN = json.load(open(os.path.join(ROOT, "data/couleurs_en.json"), encoding="utf-8"))
+COULEURS_IT = json.load(open(os.path.join(ROOT, "data/couleurs_it.json"), encoding="utf-8"))
 SIRET = "829 118 769 00019"
 EMAIL = "innamoraticats@icloud.com"
 # Adresse publique du site : le domaine du fichier CNAME s'il existe, sinon GitHub Pages
@@ -32,15 +33,24 @@ PLAN = []  # pages pour sitemap.xml : (chemin, priorité)
 e = html.escape
 MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 MOIS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MOIS_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 MOIS = MOIS_FR
 
 # ---------- Langues ----------
-# Le site est généré deux fois : en français à la racine, en anglais sous /en/ avec des adresses en anglais.
+# Le site est généré trois fois : en français à la racine, en anglais sous /en/ et en italien sous /it/,
+# chacun avec des adresses dans sa langue.
 L = "fr"
+LANGUES = ("fr", "en", "it")
+NOM_LANGUE = {"fr": "Français", "en": "English", "it": "Italiano"}
+MANQUANTS = []  # textes sans traduction italienne (signalés à la fin du build)
 
 
-def T(fr, en):
-    """Texte dans la langue de la page en cours."""
+def T(fr, en, it=None):
+    """Texte dans la langue de la page en cours : T("français", "anglais", "italien")."""
+    if L == "it":
+        if it is None:
+            MANQUANTS.append(str(fr)[:70]); return en
+        return it
     return en if L == "en" else fr
 
 
@@ -49,17 +59,24 @@ CHEMINS_EN = {"chatons": "kittens", "nos-chats": "our-cats", "portees": "litters
               "contact": "contact", "mentions-legales": "legal-notice", "chat": "cat", "merci": "thank-you"}
 
 
-def chemin_en(c):
-    """Adresse anglaise d'une page : "chat/x/" devient "en/cat/x/"."""
+CHEMINS_IT = {"chatons": "gattini", "nos-chats": "i-nostri-gatti", "portees": "cucciolate", "ils-ont-grandi": "sono-cresciuti",
+              "expositions": "esposizioni", "le-birman": "sacro-di-birmania", "couleurs": "colori-sacro-di-birmania", "adopter": "adottare",
+              "contact": "contatti", "mentions-legales": "note-legali", "chat": "gatto", "merci": "grazie"}
+CHEMINS = {"en": CHEMINS_EN, "it": CHEMINS_IT}
+
+
+def chemin_en(c, l="en"):
+    """Adresse d'une page dans une autre langue : "chat/x/" devient "en/cat/x/" ou "it/gatto/x/"."""
+    if l == "fr": return c.strip("/") + "/" if c.strip("/") else ""
     parts = [x for x in c.split("/") if x]
-    parts = [CHEMINS_EN.get(p, p) if i == 0 or parts[0] == "contact" else p for i, p in enumerate(parts)]
-    return "en/" + "".join(p + "/" for p in parts)
+    parts = [CHEMINS[l].get(p, p) if i == 0 or parts[0] == "contact" else p for i, p in enumerate(parts)]
+    return l + "/" + "".join(p + "/" for p in parts)
 
 
 def chemin_l(c):
     """Chemin d'une page (donné en français) dans la langue en cours, avec / final."""
     c = c.strip("/") + "/" if c.strip("/") else ""
-    return chemin_en(c) if L == "en" else c
+    return chemin_en(c, L)
 
 
 def lien(c):
@@ -71,12 +88,14 @@ def date_fr(iso, jour=True):
     d = datetime.date.fromisoformat(iso)
     if L == "en":
         return f"{MOIS_EN[d.month-1]} {d.day}, {d.year}" if jour else f"{MOIS_EN[d.month-1]} {d.year}"
+    if L == "it":
+        return f"{d.day} {MOIS_IT[d.month-1]} {d.year}" if jour else f"{MOIS_IT[d.month-1]} {d.year}"
     return f"{d.day} {MOIS[d.month-1]} {d.year}" if jour else f"{MOIS[d.month-1]} {d.year}"
 
 
 def rb(robe):
-    """Nom de la robe affiché : « Chocolat » devient « Chocolate » en anglais."""
-    return re.sub(r"\b([Cc])hocolat\b", r"\1hocolate", robe) if L == "en" else robe
+    """Nom de la robe affiché : « Chocolat » devient « Chocolate » en anglais et en italien."""
+    return re.sub(r"\b([Cc])hocolat\b", r"\1hocolate", robe) if L != "fr" else robe
 
 
 STATUTS_EN = {"décédé": "passed away", "décédée": "passed away", "adopté": "adopted", "adoptée": "adopted", "reste à la maison": "stays with us", "reste à la mais": "stays with us",
@@ -88,6 +107,15 @@ NOTES_EN = {"Retraitée en famille": "Retired to a loving family", "Retraitée, 
             "Retraité, stérilisé, vit à la maison": "Retired, neutered, lives with us",
             "Retraitée, stérilisée, rejoint bientôt sa famille adoptive": "Retired, spayed, soon joining her adoptive family",
             "Décédé le 11 décembre 2018": "Passed away on December 11, 2018"}
+STATUTS_IT = {"décédé": "scomparso", "décédée": "scomparsa", "adopté": "adottato", "adoptée": "adottata", "reste à la maison": "resta con noi", "reste à la mais": "resta con noi",
+              "réservé": "prenotato", "réservée": "prenotata", "option de l'élevage": "opzione dell'allevamento", "option": "opzione dell'allevamento",
+              "adoptée retraitée": "adottata dopo il ritiro", "retraitée à 2 ans et 3 mois": "ritirata a 2 anni e 3 mesi",
+              "pré-réservée": "pre-prenotata", "pré-réservé": "pre-prenotato", "à adopter": "disponibile", "à réserver": "disponibile",
+              "Championne Internationale FIFe": "Campionessa Internazionale FIFe"}
+NOTES_IT = {"Retraitée en famille": "Ritirata presso una famiglia amorevole", "Retraitée, stérilisée, vit à la maison": "Ritirata, sterilizzata, vive con noi",
+            "Retraité, stérilisé, vit à la maison": "Ritirato, sterilizzato, vive con noi",
+            "Retraitée, stérilisée, rejoint bientôt sa famille adoptive": "Ritirata, sterilizzata, raggiungerà presto la sua famiglia adottiva",
+            "Décédé le 11 décembre 2018": "Scomparso l'11 dicembre 2018"}
 
 
 def titre_en(t):
@@ -102,17 +130,34 @@ def titre_en(t):
     return t
 
 
+def titre_it(t):
+    m = re.match(r"^Portées? (.+?) (\d{4})$", t)
+    if m: return f'{"Cucciolate" if t.startswith("Portées") else "Cucciolata"} di {m.group(1).replace(" et ", " e ")}, {m.group(2)}'
+    t = re.sub(r"^(\d{4}-\d\d-\d\d) à (\d+)", r"\1 e \2", t)
+    for fr, it in (("Exposition de beauté du chat", "Esposizione felina"), ("Exposition de beauté chats", "Esposizione felina"), ("Exposition de beauté féline", "Esposizione felina"),
+                   ("Exposition International à", "Esposizione internazionale a"), ("Exposition Paris Animal Show", "Paris Animal Show"),
+                   ("Exposition à ", "Esposizione a "), ("exposition Rome", "Esposizione, Roma"), ("Salon du chat", "Esposizione felina"),
+                   ("(jour ", "(giorno "), ("Italie", "Italia"), ("Espagne", "Spagna"), ("France", "Francia"), ("Rome", "Roma"), ("Milan ", "Milano ")):
+        t = t.replace(fr, it)
+    return t
+
+
 def langue(l):
     """Bascule les textes des albums (sexe, statut, notes, titres de portée) dans la langue l."""
     global L, MOIS, COULEURS
     L = l
-    MOIS = MOIS_EN if l == "en" else MOIS_FR
-    COULEURS = COULEURS_EN if l == "en" else COULEURS_FR
+    MOIS = {"en": MOIS_EN, "it": MOIS_IT}.get(l, MOIS_FR)
+    COULEURS = {"en": COULEURS_EN, "it": COULEURS_IT}.get(l, COULEURS_FR)
     for a in albums:
         f = a.setdefault("fr", {k: a[k] for k in ("sexe", "statut", "note", "titre")})
         a["statut_fr"] = f["statut"]
         if l == "fr":
             a.update(f)
+        elif l == "it":
+            a["sexe"] = {"Mâle": "Maschio", "Femelle": "Femmina"}.get(f["sexe"], f["sexe"])
+            a["statut"] = STATUTS_IT.get(f["statut"], f["statut"])
+            a["note"] = NOTES_IT.get(f["note"], f["note"])
+            a["titre"] = titre_it(f["titre"]) if a["type"] in ("portee", "expo") else f["titre"]
         else:
             a["sexe"] = {"Mâle": "Male", "Femelle": "Female"}.get(f["sexe"], f["sexe"])
             a["statut"] = STATUTS_EN.get(f["statut"], f["statut"])
@@ -221,6 +266,7 @@ for _r in json.load(open(os.path.join(ROOT, "data/palmares.json"), encoding="utf
     if _r["fb"]: PALM.setdefault(_r["fb"], []).append(_r)
 MOIS_C = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 MOIS_C_EN = ["Jan.", "Feb.", "Mar.", "Apr.", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."]
+MOIS_C_IT = ["gen.", "feb.", "mar.", "apr.", "mag.", "giu.", "lug.", "ago.", "set.", "ott.", "nov.", "dic."]
 
 
 def palmares(fb):
@@ -230,7 +276,8 @@ def palmares(fb):
     nbis = sum(1 for x in lst if "BIS" in x["res"] or "BEST" in x["res"])
     nbob = sum(1 for x in lst if "BOB" in x["res"])
     resume = T(f'{len(wk)} exposition{"s" if len(wk) > 1 else ""} · {len(lst)} jugement{"s" if len(lst) > 1 else ""}',
-               f'{len(wk)} show{"s" if len(wk) > 1 else ""} · {len(lst)} judging{"s" if len(lst) > 1 else ""}')
+               f'{len(wk)} show{"s" if len(wk) > 1 else ""} · {len(lst)} judging{"s" if len(lst) > 1 else ""}',
+               f'{len(wk)} esposizion{"i" if len(wk) > 1 else "e"} · {len(lst)} giudizi{"" if len(lst) > 1 else "o"}')
     if nbis: resume += f' · {nbis} Best in Show'
     if nbob: resume += f' · {nbob} Best of Best'
     ans = OrderedDict()
@@ -239,13 +286,15 @@ def palmares(fb):
         t = e(t).replace(" + ", " · ")
         return re.sub(r"\b(BIS|BEST(?: x?\d)?|BOB(?: [0-9]\S*)?)", r"<b>\1</b>", t)
     blocs = "".join(f'<div class="pl-an"><h3>{an}</h3><ul>' + "".join(
-        f'<li><time datetime="{x["date"]}">{T(str(int(x["date"][8:])) + " " + MOIS_C[int(x["date"][5:7]) - 1], MOIS_C_EN[int(x["date"][5:7]) - 1] + " " + str(int(x["date"][8:])))}</time><span>{e(x["lieu"])}</span><em>{res(x["res"])}</em></li>' for x in l)
+        f'<li><time datetime="{x["date"]}">{T(str(int(x["date"][8:])) + " " + MOIS_C[int(x["date"][5:7]) - 1], MOIS_C_EN[int(x["date"][5:7]) - 1] + " " + str(int(x["date"][8:])), str(int(x["date"][8:])) + " " + MOIS_C_IT[int(x["date"][5:7]) - 1])}</time><span>{e(x["lieu"])}</span><em>{res(x["res"])}</em></li>' for x in l)
         + '</ul></div>' for an, l in ans.items())
-    return (f'<div class="pl"><div class="litter"><h2>{T("Palmarès", "Show results")}</h2><span>{resume}</span></div><div class="pl-ans">{blocs}</div>'
+    return (f'<div class="pl"><div class="litter"><h2>{T("Palmarès", "Show results", "Palmarès")}</h2><span>{resume}</span></div><div class="pl-ans">{blocs}</div>'
             + T('<p class="abbr pl-abbr">EXC Excellent (classement) · CAC, CACIB, CAGCIB, CACS certificats de champion, champion international, grand champion international et suprême · CAP, CAPIB, CAGPIB, CAPS équivalents pour les chats stérilisés · '
             'BIV meilleur de la variété · NOM nommé pour le Best in Show · BIS Best in Show · BOB Best of Best, le meilleur de toute l’exposition</p></div>',
             '<p class="abbr pl-abbr">EXC Excellent (placing) · CAC, CACIB, CAGCIB, CACS certificates for Champion, International Champion, Grand International Champion and Supreme Champion · CAP, CAPIB, CAGPIB, CAPS the same for neutered cats · '
-            'BIV Best in Variety · NOM nominated for Best in Show · BIS Best in Show · BOB Best of Best, the best cat of the whole show</p></div>'))
+            'BIV Best in Variety · NOM nominated for Best in Show · BIS Best in Show · BOB Best of Best, the best cat of the whole show</p></div>',
+            '<p class="abbr pl-abbr">EXC Eccellente (classifica) · CAC, CACIB, CAGCIB, CACS certificati di Campione, Campione Internazionale, Gran Campione Internazionale e Supremo · CAP, CAPIB, CAGPIB, CAPS gli equivalenti per i gatti sterilizzati · '
+            'BIV miglior gatto della varietà · NOM nominato per il Best in Show · BIS Best in Show · BOB Best of Best, il miglior gatto di tutta l’esposizione</p></div>'))
 NOMS = {}
 for a in chats:
     NOMS[a["titre"].lower()] = a
@@ -263,14 +312,14 @@ def lien_chat(nom, r):
 
 
 # ---------- Gabarit ----------
-NAV_G = [("chatons/", "Chatons", "Kittens"), ("nos-chats/", "Nos chats", "Our cats"), ("portees/", "Portées", "Litters"), ("ils-ont-grandi/", "Ils ont grandi", "All grown up")]
-NAV_D = [("expositions/", "Expositions", "Cat shows"), ("le-birman/", "Le Birman", "The Birman"), ("couleurs/", "Couleurs", "Colors"), ("adopter/", "Adopter", "Adopt")]
-NAV_PLUS = [("contact/", "Contact", "Contact")]
-NAV_PIED = [("adopter/#verifier", "Vérifier une annonce", "Check an ad"), ("mentions-legales/", "Mentions légales", "Legal notice")]
+NAV_G = [("chatons/", "Chatons", "Kittens", "Gattini"), ("nos-chats/", "Nos chats", "Our cats", "I nostri gatti"), ("portees/", "Portées", "Litters", "Cucciolate"), ("ils-ont-grandi/", "Ils ont grandi", "All grown up", "Sono cresciuti")]
+NAV_D = [("expositions/", "Expositions", "Cat shows", "Esposizioni"), ("le-birman/", "Le Birman", "The Birman", "Il Birmano"), ("couleurs/", "Couleurs", "Colors", "Colori"), ("adopter/", "Adopter", "Adopt", "Adottare")]
+NAV_PLUS = [("contact/", "Contact", "Contact", "Contatti")]
+NAV_PIED = [("adopter/#verifier", "Vérifier une annonce", "Check an ad", "Verificare un annuncio"), ("mentions-legales/", "Mentions légales", "Legal notice", "Note legali")]
 
 
-def vers_en(doc, chemin):
-    """Réécrit les liens relatifs d'une page française pour sa version anglaise (adresses absolues sous /en/)."""
+def vers_en(doc, chemin, l="en"):
+    """Réécrit les liens relatifs d'une page française pour sa version anglaise ou italienne (adresses absolues sous /en/ ou /it/)."""
     base = "/" + (chemin.strip("/") + "/" if chemin.strip("/") else "")
 
     def un(u):
@@ -280,7 +329,7 @@ def vers_en(doc, chemin):
         cible = posixpath.normpath(posixpath.join(base, p)) if p else base.rstrip("/") or "/"
         if cible.startswith(("/photos/", "/assets/")) or re.search(r"\.(jpg|png|svg|css|js|txt|xml|pdf)$", cible):
             return cible + reste
-        return "/" + chemin_en(cible.strip("/")) + reste
+        return "/" + chemin_en(cible.strip("/"), l) + reste
 
     doc = re.sub(r'(href|src)="([^"]*)"', lambda m: f'{m.group(1)}="{un(m.group(2))}"', doc)
     return re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + ", ".join(
@@ -312,21 +361,29 @@ def page(chemin, titre, corps, desc="", sombre_entete=False, image=None, ld=None
     r = "../" * profondeur
     url_fr = SITE + (chemin.strip("/") + "/" if chemin else "")
     url_en = SITE + chemin_en(chemin)
+    url_it = SITE + chemin_en(chemin, "it")
+    urls = {"fr": url_fr, "en": url_en, "it": url_it}
     _m = re.search(r'<img src="([^"]+)"(?: srcset="([^"]+)" sizes="([^"]+)")?[^>]*fetchpriority="high"', corps)
     precharge = (f'<link rel="preload" as="image" href="{_m.group(1)}"' + (f' imagesrcset="{_m.group(2)}" imagesizes="{_m.group(3)}"' if _m.group(2) else "") + ' fetchpriority="high">\n') if _m else ""
-    url = url_en if L == "en" else url_fr
-    desc = desc or T("Chatterie des Innamorati, élevage familial de Sacrés de Birmanie à Bordeaux.", "Chatterie des Innamorati, a family-run Birman cat cattery in Bordeaux, France.")
-    if indexer: PLAN.append((url, prio if prio is not None else (0.5 if profondeur > 1 else 0.7), url_fr, url_en))
+    url = urls[L]
+    desc = desc or T("Chatterie des Innamorati, élevage familial de Sacrés de Birmanie à Bordeaux.", "Chatterie des Innamorati, a family-run Birman cat cattery in Bordeaux, France.",
+                     "Chatterie des Innamorati, allevamento familiare di gatti Sacri di Birmania a Bordeaux, in Francia.")
+    if indexer: PLAN.append((url, prio if prio is not None else (0.5 if profondeur > 1 else 0.7), url_fr, url_en, url_it))
     blocs_ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (ld or []))
-    nav = lambda items: "".join(f'<a href="{r}{u}">{T(f, en)}</a>' for u, f, en in items)
-    autre = ("/" + chemin.strip("/") + "/" if chemin.strip("/") else "/") if L == "en" else "/" + chemin_en(chemin)
-    bascule = T(f'<a class="lang" href="{autre}" hreflang="en" lang="en" title="English version">EN</a>',
-                f'<a class="lang" href="{autre}" hreflang="fr" lang="fr" title="Version française">FR</a>')
-    locale = T('<meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="en_GB">',
-               '<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="fr_FR">')
-    alternates = (f'<link rel="alternate" hreflang="fr" href="{url_fr}"><link rel="alternate" hreflang="en" href="{url_en}">'
-                  f'<link rel="alternate" hreflang="x-default" href="{url_fr}">') if indexer else ""
-    tagline = T("Sacrés de Birmanie · Bordeaux", "Birman cats · Bordeaux, France")
+    nav = lambda items: "".join(f'<a href="{r}{u}">{T(f, en, it)}</a>' for u, f, en, it in items)
+    autres = [l for l in LANGUES if l != L]
+    titre_l = {"fr": "Version française", "en": "English version", "it": "Versione italiana"}
+    # Sélecteur : FR · EN · IT, la langue en cours sans lien
+    bascule = '<span class="lang">' + "".join(
+        f'<b aria-current="true">{l.upper()}</b>' if l == L else f'<a href="/{chemin_en(chemin, l)}" hreflang="{l}" lang="{l}" title="{titre_l[l]}">{l.upper()}</a>'
+        for l in LANGUES) + '</span>'
+    bascule_long = "".join(f'<a class="lang-m" href="/{chemin_en(chemin, l)}" hreflang="{l}" lang="{l}">{NOM_LANGUE[l]}</a>' for l in autres)
+    og = {"fr": ["fr_FR"], "en": ["en_US", "en_GB"], "it": ["it_IT"]}
+    locale = (f'<meta property="og:locale" content="{og[L][0]}">'
+              + "".join(f'<meta property="og:locale:alternate" content="{x}">' for l in [L] + autres for x in og[l] if x != og[L][0]))
+    alternates = ("".join(f'<link rel="alternate" hreflang="{l}" href="{urls[l]}">' for l in LANGUES)
+                  + f'<link rel="alternate" hreflang="x-default" href="{url_fr}">') if indexer else ""
+    tagline = T("Sacrés de Birmanie · Bordeaux", "Birman cats · Bordeaux, France", "Sacri di Birmania · Bordeaux")
     entete = "top over" if sombre_entete else "top"
     meta_img = ""
     image = image or "2084329241748221"  # par défaut : le regard saphir de l'accueil
@@ -357,35 +414,35 @@ def page(chemin, titre, corps, desc="", sombre_entete=False, image=None, ld=None
 </head>
 <body>
 <header class="{entete}"><div class="wrap">
-  <nav class="g" aria-label="{T("Rubriques", "Sections")}">{nav(NAV_G)}</nav>
+  <nav class="g" aria-label="{T("Rubriques", "Sections", "Sezioni")}">{nav(NAV_G)}</nav>
   <a class="logo" href="{r}"><b>des Innamorati</b><small>{tagline}</small></a>
-  <nav class="d" aria-label="{T("Rubriques", "Sections")}">{nav(NAV_D)}</nav>
+  <nav class="d" aria-label="{T("Rubriques", "Sections", "Sezioni")}">{nav(NAV_D)}</nav>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   {bascule}
 </div>
-<nav class="menu" id="menu" hidden aria-label="Menu">{nav(NAV_G + NAV_D + NAV_PLUS)}{bascule.replace('class="lang"', 'class="lang-m"').replace(">EN<", ">English<").replace(">FR<", ">Français<")}</nav>
+<nav class="menu" id="menu" hidden aria-label="Menu">{nav(NAV_G + NAV_D + NAV_PLUS)}{bascule_long}</nav>
 </header>
 <main>
 {corps}
 </main>
 <footer><div class="wrap">
   <a class="logo" href="{r}"><b>des Innamorati</b><small>{tagline}</small></a>
-  <nav class="foot">{nav(NAV_G + NAV_D + NAV_PLUS + NAV_PIED)}{bascule.replace('class="lang"', '').replace(">EN<", ">English<").replace(">FR<", ">Français<")}</nav>
+  <nav class="foot">{nav(NAV_G + NAV_D + NAV_PLUS + NAV_PIED)}{bascule_long.replace(' class="lang-m"', '')}</nav>
   <nav class="social"><a href="https://www.facebook.com/desinnamorati" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a><a href="https://www.instagram.com/innamoraticats/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></nav>
-  <p class="fine">{T("Affixe LOOF « des Innamorati »", "LOOF-registered cattery name « des Innamorati »")} · Magali Perrier, SIRET {SIRET}<br>{T("Photographies", "Photographs")} © <a href="https://tristanperrier.fr" target="_blank" rel="noopener">Tristan Perrier</a>. {T("Toute reproduction est interdite.", "All rights reserved, no reproduction.")}</p>
+  <p class="fine">{T("Affixe LOOF « des Innamorati »", "LOOF-registered cattery name « des Innamorati »", "Affisso LOOF « des Innamorati »")} · Magali Perrier, SIRET {SIRET}<br>{T("Photographies", "Photographs", "Fotografie")} © <a href="https://tristanperrier.fr" target="_blank" rel="noopener">Tristan Perrier</a>. {T("Toute reproduction est interdite.", "All rights reserved, no reproduction.", "Riproduzione vietata.")}</p>
 </div></footer>
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="{T("Photo agrandie", "Enlarged photo")}">
-  <button type="button" class="lb-x" aria-label="{T("Fermer", "Close")}">{T("Fermer", "Close")}</button>
-  <button type="button" class="lb-p" aria-label="{T("Photo précédente", "Previous photo")}">‹</button>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="{T("Photo agrandie", "Enlarged photo", "Foto ingrandita")}">
+  <button type="button" class="lb-x" aria-label="{T("Fermer", "Close", "Chiudi")}">{T("Fermer", "Close", "Chiudi")}</button>
+  <button type="button" class="lb-p" aria-label="{T("Photo précédente", "Previous photo", "Foto precedente")}">‹</button>
   <figure><div class="lb-img"><img alt=""></div><figcaption></figcaption></figure>
-  <button type="button" class="lb-n" aria-label="{T("Photo suivante", "Next photo")}">›</button>
+  <button type="button" class="lb-n" aria-label="{T("Photo suivante", "Next photo", "Foto successiva")}">›</button>
 </div>
 <script src="{r}assets/site.js?v={VER_JS}"></script>
 </body>
 </html>"""
-    if L == "en":
-        doc = vers_en(doc, chemin)
-        chemin = chemin_en(chemin).rstrip("/")
+    if L != "fr":
+        doc = vers_en(doc, chemin, L)
+        chemin = chemin_en(chemin, L).rstrip("/")
     dest = os.path.join(OUT, chemin, "index.html") if chemin else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(doc)
@@ -393,7 +450,7 @@ def page(chemin, titre, corps, desc="", sombre_entete=False, image=None, ld=None
 
 def faq(titre, items, label=None):
     """Bloc de questions dépliables + données structurées FAQPage pour Google."""
-    label = label or T("Questions fréquentes", "Frequently asked questions")
+    label = label or T("Questions fréquentes", "Frequently asked questions", "Domande frequenti")
     q = "".join(f"<details><summary>{e(a)}</summary><p>{b}</p></details>" for a, b in items)
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", b)}} for a, b in items]}
@@ -453,8 +510,8 @@ def tete(label, titre, texte=""):
 
 
 def legende(a, p):
-    if p.get("approx"): return "" if L == "en" else clean(p["legende"])  # date estimée : on ne l'affiche pas
-    if L == "en": return date_fr(p["date"])  # légendes Facebook en français : seule la date en anglais
+    if p.get("approx"): return "" if L != "fr" else clean(p["legende"])  # date estimée : on ne l'affiche pas
+    if L != "fr": return date_fr(p["date"])  # légendes Facebook en français : seule la date dans la langue de la page
     leg = clean(p["legende"])
     if a["titre"].lower()[:12] in leg.lower() or leg == clean(a["description"]): leg = ""
     return date_fr(p["date"]) + (" · " + leg[:300].replace("\n", " ") if leg else "")
@@ -537,8 +594,8 @@ with open(os.path.join(OUT, "assets/style.css"), "a", encoding="utf-8") as _f:
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 shutil.copy(os.path.join(ROOT, "src/assets/favicon.ico"), os.path.join(OUT, "favicon.ico"))  # demandé par certains navigateurs à la racine
 
-# ---------- Pages, en français puis en anglais ----------
-for L in ("fr", "en"):
+# ---------- Pages, en français, en anglais puis en italien ----------
+for L in LANGUES:
     langue(L)
     exec(open(os.path.join(ROOT, "src/pages.py"), encoding="utf-8").read())
     exec(open(os.path.join(ROOT, "src/pages_fixes.py"), encoding="utf-8").read())
@@ -546,8 +603,11 @@ for L in ("fr", "en"):
 aujourdhui = datetime.date.today().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-    + "".join(f'<url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="fr" href="{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
-              f'<xhtml:link rel="alternate" hreflang="x-default" href="{fr}"/><lastmod>{aujourdhui}</lastmod><priority>{p}</priority></url>\n' for u, p, fr, en in PLAN)
+    + "".join(f'<url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="fr" href="{fr}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="it" href="{it}"/>'
+              f'<xhtml:link rel="alternate" hreflang="x-default" href="{fr}"/><lastmod>{aujourdhui}</lastmod><priority>{p}</priority></url>\n' for u, p, fr, en, it in PLAN)
     + "</urlset>\n")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+if MANQUANTS:
+    print(f"ATTENTION : {len(set(MANQUANTS))} textes sans traduction italienne (anglais affiché à la place) :")
+    for m in sorted(set(MANQUANTS)): print("  -", m)
 print(f"OK : {len(chats)} chats, {len(grandis)} anciens chatons, {len(litters)} portées, {len(expos)} expositions")

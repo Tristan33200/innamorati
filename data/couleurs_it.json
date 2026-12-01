@@ -1,0 +1,158 @@
+{
+  "intro": "Il Sacro di Birmania è un gatto « colourpoint »: il corpo resta chiaro e il colore si concentra sulla maschera, le orecchie, le zampe e la coda. Qualunque sia il mantello, conserva sempre le sue due firme: occhi blu zaffiro e quattro zampe guantate di bianco. Il Birmano esiste in 40 colori riconosciuti. Ecco i principali, illustrati dai nostri gatti.",
+  "note": "I colori senza foto non sono ancora nati nel nostro allevamento. Li illustreremo presto con la foto di un collega allevatore, con il suo consenso. Fonti: Fédération Féline Française e Club Français du Sacré de Birmanie (CFSBI).",
+  "familles": [
+    {
+      "nom": "Colori pieni",
+      "texte": "Le estremità sono di un solo colore, senza striature.",
+      "couleurs": [
+        {
+          "robe": "Seal point",
+          "texte": "Estremità marrone molto scuro su un corpo crema dorato. Il colore storico del Birmano."
+        },
+        {
+          "robe": "Blue point",
+          "texte": "Estremità grigio-blu su un corpo bianco bluastro, di grande dolcezza."
+        },
+        {
+          "robe": "Chocolat point",
+          "texte": "Estremità color cioccolato al latte su un corpo avorio."
+        },
+        {
+          "robe": "Lilac point",
+          "texte": "Estremità grigio rosato su un corpo quasi bianco. Il più chiaro di tutti i colori."
+        },
+        {
+          "robe": "Red point",
+          "texte": "Estremità rosso arancio su un corpo bianco caldo."
+        },
+        {
+          "robe": "Cream point",
+          "texte": "Estremità crema albicocca, molto luminose."
+        }
+      ]
+    },
+    {
+      "nom": "Tabby",
+      "texte": "Le estremità sono striate, con la caratteristica « M » sulla fronte.",
+      "couleurs": [
+        {
+          "robe": "Seal tabby point",
+          "texte": "Striature marrone scuro e maschera molto marcata."
+        },
+        {
+          "robe": "Blue tabby point",
+          "texte": "Striature grigio-blu su fondo chiaro."
+        },
+        {
+          "robe": "Chocolat tabby point",
+          "texte": "Striature cioccolato e mantello luminoso."
+        },
+        {
+          "robe": "Lilac tabby point",
+          "texte": "Striature grigio rosato, tutto in sfumature delicate."
+        },
+        {
+          "robe": "Red tabby point",
+          "texte": "Striature rosse su fondo bianco caldo."
+        },
+        {
+          "robe": "Cream tabby point",
+          "texte": "Striature crema, molto delicate."
+        }
+      ]
+    },
+    {
+      "nom": "Tortie",
+      "texte": "Le estremità mescolano due colori, come il guscio di tartaruga. Solo femmine.",
+      "couleurs": [
+        {
+          "robe": "Seal tortie point",
+          "texte": "Seal screziato di rosso."
+        },
+        {
+          "robe": "Chocolat tortie point",
+          "texte": "Cioccolato screziato di rosso chiaro."
+        },
+        {
+          "robe": "Seal tortie tabby point",
+          "texte": "Tabby e tortie insieme, su base seal."
+        },
+        {
+          "robe": "Chocolat tortie tabby point",
+          "texte": "Tabby e tortie insieme, su base cioccolato."
+        }
+      ]
+    },
+    {
+      "nom": "Silver e smoke",
+      "texte": "Riconosciuti dalla FIFe nel 2016, dopo il LOOF e la TICA. La nostra amica Cathy Viltange è tra gli allevatori che hanno introdotto il silver nel Sacro di Birmania.",
+      "couleurs": [
+        {
+          "robe": "Blue silver tabby point",
+          "texte": "Striature grigio-blu su fondo argento."
+        },
+        {
+          "robe": "Chocolat silver tabby point",
+          "texte": "Striature cioccolato su fondo argento."
+        },
+        {
+          "robe": "Lilac silver tabby point",
+          "texte": "Striature grigio rosato su fondo argento."
+        },
+        {
+          "robe": "Seal smoke tortie point",
+          "texte": "Seal tortie con sottopelo argentato."
+        },
+        {
+          "robe": "Blue smoke tortie point",
+          "texte": "Blu e crema con sottopelo argentato."
+        }
+      ]
+    }
+  ],
+  "comprendre": [
+    [
+      "Un colore che dipende dalla temperatura",
+      "Il gene colourpoint colora solo le parti più fredde del corpo: maschera, orecchie, zampe e coda. Il corpo resta color guscio d’uovo, il dorso beige dorato. I gattini nascono quasi bianchi e le estremità si scuriscono nel corso delle settimane."
+    ],
+    [
+      "Il seal, il colore d’origine",
+      "Il seal è il colore originario del Birmano, dal contrasto spettacolare. Si diluisce in blue, il chocolate si diluisce in lilac e il red in cream. Il mantello si scurisce con gli anni."
+    ],
+    [
+      "Tabby e tortie",
+      "Il tabby aggiunge striature e una « M » sulla fronte. Il tortie mescola il rosso a un altro colore. Poiché è portato dal cromosoma X, riguarda quasi solo le femmine."
+    ],
+    [
+      "Silver e smoke",
+      "Il silver è un colore dominante: almeno uno dei genitori deve essere silver. Lo smoke si riconosce dal bianco alla base dei peli colorati e dai ciuffi bianchi nelle orecchie."
+    ]
+  ],
+  "faq": [
+    [
+      "Quanti colori esistono nel Sacro di Birmania?",
+      "Da quando la FIFe ha riconosciuto il silver tabby e lo smoke, il 27 maggio 2016, il Sacro di Birmania conta 40 colori. Tutti sono colourpoint: pieni, tabby, tortie, silver e smoke, su base seal, blue, chocolate, lilac, red e cream. Tutti conservano gli occhi blu e i guanti bianchi."
+    ],
+    [
+      "Qual è il colore più diffuso nel Sacro di Birmania?",
+      "Il seal point, con estremità marrone molto scuro su un corpo chiaro, è il colore originario e il più conosciuto. Anche il blue point e i tabby sono molto diffusi."
+    ],
+    [
+      "Come si riconosce il colore di un gattino Birmano?",
+      "I gattini nascono quasi bianchi. Le estremità iniziano a colorarsi dopo pochi giorni e si definiscono nelle prime settimane. L’allevatore deduce il colore da quello dei genitori, poi lo registra sul pedigree LOOF. Negli smoke il colore può trarre in inganno all’inizio e diventa chiaro solo verso i 4-6 mesi."
+    ],
+    [
+      "Un maschio Birmano può essere tortie?",
+      "Molto raramente. Il colore tortie richiede due cromosomi X, che hanno solo le femmine. Un maschio tortie presenta un’anomalia genetica ed è quasi sempre sterile."
+    ],
+    [
+      "Il colore di un Birmano cambia con l’età?",
+      "Sì. Il mantello del Birmano si scurisce con gli anni, soprattutto nei seal, e le estremità diventano più intense. Anche le parti più fredde del corpo possono scurirsi in inverno."
+    ],
+    [
+      "Che cos’è un Birmano silver o smoke?",
+      "Un Birmano che porta il gene dominante silver. Il silver tabby ha striature su fondo argento. Lo smoke ha il bianco alla base dei peli colorati, molto pelo bianco nelle orecchie e talvolta leggere marcature tabby sulla maschera. Questi colori provengono dal Persiano Chinchilla e sono stati poi selezionati per una decina di generazioni."
+    ]
+  ]
+}
