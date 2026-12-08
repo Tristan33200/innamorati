@@ -106,7 +106,7 @@ STATUTS_EN = {"décédé": "passed away", "décédée": "passed away", "adopté"
 NOTES_EN = {"Retraitée en famille": "Retired to a loving family", "Retraitée, stérilisée, vit à la maison": "Retired, spayed, lives with us",
             "Retraité, stérilisé, vit à la maison": "Retired, neutered, lives with us",
             "Retraitée, stérilisée, rejoint bientôt sa famille adoptive": "Retired, spayed, soon joining her adoptive family",
-            "Retraitée, stérilisée en décembre 2026, vit à la maison": "Retired, spayed in December 2026, lives with us",
+            "Retraitée, stérilisée en décembre 2026, rejoint bientôt sa famille adoptive": "Retired, spayed in December 2026, soon joining her adoptive family",
             "Décédé le 11 décembre 2018": "Passed away on December 11, 2018"}
 STATUTS_IT = {"décédé": "scomparso", "décédée": "scomparsa", "adopté": "adottato", "adoptée": "adottata", "reste à la maison": "resta con noi", "reste à la mais": "resta con noi",
               "réservé": "prenotato", "réservée": "prenotata", "option de l'élevage": "opzione dell'allevamento", "option": "opzione dell'allevamento",
@@ -116,7 +116,7 @@ STATUTS_IT = {"décédé": "scomparso", "décédée": "scomparsa", "adopté": "a
 NOTES_IT = {"Retraitée en famille": "Ritirata presso una famiglia amorevole", "Retraitée, stérilisée, vit à la maison": "Ritirata, sterilizzata, vive con noi",
             "Retraité, stérilisé, vit à la maison": "Ritirato, sterilizzato, vive con noi",
             "Retraitée, stérilisée, rejoint bientôt sa famille adoptive": "Ritirata, sterilizzata, raggiungerà presto la sua famiglia adottiva",
-            "Retraitée, stérilisée en décembre 2026, vit à la maison": "Ritirata, sterilizzata a dicembre 2026, vive con noi",
+            "Retraitée, stérilisée en décembre 2026, rejoint bientôt sa famille adoptive": "Ritirata, sterilizzata a dicembre 2026, raggiungerà presto la sua famiglia adottiva",
             "Décédé le 11 décembre 2018": "Scomparso l'11 dicembre 2018"}
 
 
