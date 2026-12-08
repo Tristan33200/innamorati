@@ -2,19 +2,19 @@
  "_aide": "Classement des albums Facebook. Les numéros sont ceux des albums de l'export (champ fb du catalogue). Un album absent de ces listes est classé automatiquement : portée, exposition, ou chaton né chez nous.",
  "reproductrices": [
   "148",
-  "189",
   "143"
  ],
  "retraites_maison": [
   "204",
   "98",
   "2",
-  "73"
+  "189"
  ],
  "anciennes_reproductrices": [
   "19",
   "86",
   "156",
+   "73",
   "0",
   "1",
   "4",
@@ -64,10 +64,11 @@
   "183"
  ],
  "notes": {
+  "189": "Retraitée, stérilisée en décembre 2026, vit à la maison",
   "204": "Retraité, stérilisé, vit à la maison",
   "98": "Retraitée, stérilisée, vit à la maison",
   "2": "Retraitée, stérilisée, vit à la maison",
-  "73": "Retraitée, stérilisée, rejoint bientôt sa famille adoptive",
+  "73": "Retraitée en famille",
   "19": "Retraitée en famille",
   "86": "Retraitée en famille",
   "156": "Retraitée en famille",
