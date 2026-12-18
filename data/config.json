@@ -2,7 +2,9 @@
  "_aide": "Classement des albums Facebook. Les numéros sont ceux des albums de l'export (champ fb du catalogue). Un album absent de ces listes est classé automatiquement : portée, exposition, ou chaton né chez nous.",
  "reproductrices": [
   "148",
-  "143"
+  "143",
+  "66",
+  "68"
  ],
  "retraites_maison": [
   "204",
@@ -14,7 +16,7 @@
   "19",
   "86",
   "156",
-   "73",
+  "73",
   "0",
   "1",
   "4",
@@ -72,7 +74,9 @@
   "19": "Retraitée en famille",
   "86": "Retraitée en famille",
   "156": "Retraitée en famille",
-  "jorel": "Décédé le 11 décembre 2018"
+  "jorel": "Décédé le 11 décembre 2018",
+  "66": "Future reproductrice, née chez nous",
+  "68": "Future reproductrice, née chez nous"
  },
  "titres": {
   "204": "SC · NW · JW · DSM · DVM",
@@ -92,8 +96,8 @@
   "67": "adopté",
   "69": "adopté",
   "70": "adoptée",
-  "66": "option de l'élevage",
-  "68": "option de l'élevage",
+  "66": "reste à la maison",
+  "68": "reste à la maison",
   "64": "réservée",
   "142": "décédé"
  },

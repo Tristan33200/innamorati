@@ -103,7 +103,7 @@ STATUTS_EN = {"décédé": "passed away", "décédée": "passed away", "adopté"
               "adoptée retraitée": "retired and adopted", "retraitée à 2 ans et 3 mois": "retired at 2 years and 3 months",
               "pré-réservée": "pre-reserved", "pré-réservé": "pre-reserved", "à adopter": "available", "à réserver": "available",
               "Championne Internationale FIFe": "FIFe International Champion"}
-NOTES_EN = {"Retraitée en famille": "Retired to a loving family", "Retraitée, stérilisée, vit à la maison": "Retired, spayed, lives with us",
+NOTES_EN = {"Future reproductrice, née chez nous": "Future breeding queen, born with us", "Retraitée en famille": "Retired to a loving family", "Retraitée, stérilisée, vit à la maison": "Retired, spayed, lives with us",
             "Retraité, stérilisé, vit à la maison": "Retired, neutered, lives with us",
             "Retraitée, stérilisée, rejoint bientôt sa famille adoptive": "Retired, spayed, soon joining her adoptive family",
             "Retraitée, stérilisée en décembre 2026, rejoint bientôt sa famille adoptive": "Retired, spayed in December 2026, soon joining her adoptive family",
@@ -113,7 +113,7 @@ STATUTS_IT = {"décédé": "scomparso", "décédée": "scomparsa", "adopté": "a
               "adoptée retraitée": "adottata dopo il ritiro", "retraitée à 2 ans et 3 mois": "ritirata a 2 anni e 3 mesi",
               "pré-réservée": "pre-prenotata", "pré-réservé": "pre-prenotato", "à adopter": "disponibile", "à réserver": "disponibile",
               "Championne Internationale FIFe": "Campionessa Internazionale FIFe"}
-NOTES_IT = {"Retraitée en famille": "Ritirata presso una famiglia amorevole", "Retraitée, stérilisée, vit à la maison": "Ritirata, sterilizzata, vive con noi",
+NOTES_IT = {"Future reproductrice, née chez nous": "Futura fattrice, nata da noi", "Retraitée en famille": "Ritirata presso una famiglia amorevole", "Retraitée, stérilisée, vit à la maison": "Ritirata, sterilizzata, vive con noi",
             "Retraité, stérilisé, vit à la maison": "Ritirato, sterilizzato, vive con noi",
             "Retraitée, stérilisée, rejoint bientôt sa famille adoptive": "Ritirata, sterilizzata, raggiungerà presto la sua famiglia adottiva",
             "Retraitée, stérilisée en décembre 2026, rejoint bientôt sa famille adoptive": "Ritirata, sterilizzata a dicembre 2026, raggiungerà presto la sua famiglia adottiva",
