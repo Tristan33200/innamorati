@@ -601,6 +601,15 @@ for L in LANGUES:
     langue(L)
     exec(open(os.path.join(ROOT, "src/pages.py"), encoding="utf-8").read())
     exec(open(os.path.join(ROOT, "src/pages_fixes.py"), encoding="utf-8").read())
+# Anciennes adresses de fiches (chat renommé) : page de redirection
+REDIRECTIONS = {"bella-raggaza-des-innamorati": "bella-ragazza-des-innamorati"}  # 18/12/2026, nom corrigé à la demande de Tristan
+for _dossier in ("chat", "en/cat", "it/gatto"):
+    for _ancien, _nouveau in REDIRECTIONS.items():
+        _d = os.path.join(OUT, _dossier, _ancien); os.makedirs(_d, exist_ok=True)
+        _url = f"{SITE}{_dossier}/{_nouveau}/"
+        open(os.path.join(_d, "index.html"), "w", encoding="utf-8").write(
+            f'<!doctype html><meta charset="utf-8"><title>Redirection</title><link rel="canonical" href="{_url}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={_url}"><script>location.replace("{_url}")</script><a href="{_url}">{_url}</a>\n')
 # Plan du site pour Google
 aujourdhui = datetime.date.today().isoformat()
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
