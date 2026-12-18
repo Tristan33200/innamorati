@@ -192,7 +192,7 @@ ROBES = [  # motif dans la description -> nom affiché
     (r"chocolat silver tabby", "Chocolat silver tabby point"), (r"lilac silver tabby", "Lilac silver tabby point"),
     (r"(bleu|blue) silver tabby", "Blue silver tabby point"), (r"seal silver tabby", "Seal silver tabby point"),
     (r"chocolat tortie tabby", "Chocolat tortie tabby point"), (r"seal tortie tabby", "Seal tortie tabby point"),
-    (r"chocolat tortie", "Chocolat tortie point"), (r"seal tortie", "Seal tortie point"),
+    (r"chocolat tortie", "Chocolat tortie point"), (r"seal tortie", "Seal tortie point"), (r"(bleu|blue) tortie", "Blue tortie point"),
     (r"seal tabby", "Seal tabby point"), (r"(bleu|blue) tabby", "Blue tabby point"), (r"chocolat tabby", "Chocolat tabby point"),
     (r"lilac tabby", "Lilac tabby point"), (r"red tabby", "Red tabby point"), (r"cream tabby", "Cream tabby point"),
     (r"seal point", "Seal point"), (r"(bleu|blue) point", "Blue point"), (r"chocolat point", "Chocolat point"),
