@@ -60,12 +60,25 @@ def demi_fratrie(a, r):
         out = []
         for cle, kits in sorted(litters.items(), key=lambda kv: kv[1][0]["debut"]):
             if cle == ici or not cle[0] or (cle[0] != m if par_mere else (not p or cle[1] != p)): continue
+            if cle[0] == m and p and cle[1] == p: continue  # mêmes parents : vrais frères et sœurs (autre_portee)
             autre = kits[0]["pere"] if par_mere else kits[0]["mere"]
             out.append(f'<a href="{r}portees/#{ancre_portee(cle)}">{cle[2]}{T(" avec ", " with ", " con ")}{e(court_nom(autre))}</a>')
         return ", ".join(out)
     lm, lp = liste(True), liste(False)
     parts = ([T("par sa mère : ", "through the mother: ", "per parte di madre: ") + lm] if lm else []) + ([T("par son père : ", "through the father: ", "per parte di padre: ") + lp] if lp else [])
     return "<br>".join(parts)
+
+
+def autre_portee(a, r):
+    """Frères et sœurs nés des mêmes parents dans une autre portée."""
+    if not a["mere"] or not a["pere"]: return ""
+    m, p = cle_nom(a["mere"]), cle_nom(a["pere"])
+    ici = (m, p, a["debut"][:4])
+    out = []
+    for cle, kits in sorted(litters.items(), key=lambda kv: kv[1][0]["debut"]):
+        if cle == ici or cle[0] != m or cle[1] != p: continue
+        out.append(f'<a href="{r}portees/#{ancre_portee(cle)}">{cle[2]}</a>{T(" : ", ": ", ": ")}' + ", ".join(f'<a href="{r}{x["url"]}">{e(court_nom(x["titre"]))}</a>' for x in kits))
+    return "<br>".join(out)
 
 
 # ---------- Pages chat (une par album) ----------
@@ -82,6 +95,8 @@ for a in chats + [x for x in albums if x["type"] == "portee"]:
                              f'{len(a["photos"])} photos, from {date_fr(a["debut"], False)} to {date_fr(a["fin"], False)}', f'{len(a["photos"])} foto, da {date_fr(a["debut"], False)} a {date_fr(a["fin"], False)}')))
     if FRATRIE.get(a["fb"]):
         faits.append((T("Frères et sœurs", "Littermates", "Fratelli e sorelle"), ", ".join(f'<a href="{r}{x["url"]}">{e(x["titre"])}</a>' for x in FRATRIE[a["fb"]])))
+    if a["type"] != "portee" and autre_portee(a, r):
+        faits.append((T("Frères et sœurs d’autres portées", "Full siblings from other litters", "Fratelli e sorelle di altre cucciolate"), autre_portee(a, r)))
     if a["type"] != "portee" and demi_fratrie(a, r):
         faits.append((T("Demi-frères et sœurs", "Half-siblings", "Fratellastri e sorellastre"), demi_fratrie(a, r)))
     fhtml = "".join(f'<div><span class="label">{k}</span><span>{v}</span></div>' for k, v in faits)
